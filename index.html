@@ -103,6 +103,8 @@ section{padding:68px 24px;position:relative;text-align:center}
 .h-date{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:16px}
 .h-date .d-side{font-size:16px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--navy);padding:8px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);min-width:86px}
 .h-date .d-num{font-size:64px;font-weight:600;line-height:1;color:var(--navy)}
+.h-we.h-phrase{font-style:italic;font-weight:600;font-size:21px;letter-spacing:.5px;text-transform:none;line-height:1.45;color:var(--navy);max-width:300px;margin:6px auto 0}
+.h-we.h-phrase span{display:block;font-style:normal;font-weight:700;font-size:15px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-deep);margin-top:6px}
 .h-year{font-size:18px;font-weight:700;letter-spacing:8px;color:var(--gold-deep);margin-top:10px}
 .h-city{font-size:17px;font-weight:600;letter-spacing:2px;color:var(--navy-soft);margin-top:16px;line-height:1.5}
 
@@ -181,6 +183,11 @@ section{padding:68px 24px;position:relative;text-align:center}
 .vinyl-arm{position:absolute;right:2px;top:1px;width:34px;height:44px;transform-origin:88% 12%;transform:rotate(-26deg);transition:transform .55s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
 .music-btn.on .vinyl-arm{transform:rotate(2deg)}
 
+#countdown .fa-beams{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+#countdown .fa-beams svg{position:absolute;inset:0;width:100%;height:100%}
+#countdown .fa-beams .bm{fill:none;stroke:rgba(17,5,59,.07);stroke-width:1}
+#countdown .fa-beams .bl{fill:none;stroke:url(#faBeamG);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.12 1;animation:faBeam var(--d,7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes faBeam{from{stroke-dashoffset:1.12}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -216,7 +223,7 @@ section{padding:68px 24px;position:relative;text-align:center}
   <div class="h-rings" aria-hidden="true"><div class="h-ring"></div><div class="h-ring h-ring-2"></div><div class="h-ring h-ring-3"></div></div>
   <div class="h-cnt">
     <h1 class="h-std foil">Save the Date</h1>
-    <p class="h-we">Nos casamos</p>
+    <p class="h-we h-phrase">Después de 7 años y dos mudanzas<br><span>por fin nos casamos</span></p>
     <div class="h-div" aria-hidden="true">✦ · ✦</div>
     <p class="h-name">Francis</p>
     <span class="h-amp foil" aria-hidden="true">&amp;</span>
@@ -312,6 +319,17 @@ function tick(){
   ring('ring-d',Math.min(D/365,1));ring('ring-h',H/24);ring('ring-m',M/60);ring('ring-s',S/60);
 }
 tick();setInterval(tick,1000);
+
+/* ── Background Beams detrás de la cuenta regresiva ── */
+(function(){var sec=document.getElementById('countdown');if(!sec)return;var NS='http://www.w3.org/2000/svg';
+  var w=document.createElement('div');w.className='fa-beams';w.setAttribute('aria-hidden','true');
+  w.innerHTML='<svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="faBeamG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#996515" stop-opacity="0"/><stop offset=".45" stop-color="#C99A52"/><stop offset=".55" stop-color="#FFF3D6"/><stop offset="1" stop-color="#996515" stop-opacity="0"/></linearGradient></defs><g></g></svg>';
+  var g=w.querySelector('g');
+  for(var i=0;i<18;i++){var y0=-60+i*44,d='M-40 '+y0+' C 110 '+(y0+90)+', 220 '+(y0-30)+', 440 '+(y0+180+i*6);
+    var b=document.createElementNS(NS,'path');b.setAttribute('d',d);b.setAttribute('class','bm');g.appendChild(b);
+    if(i%2===0||i%5===0){var l=document.createElementNS(NS,'path');l.setAttribute('d',d);l.setAttribute('class','bl');l.setAttribute('pathLength','1');
+      l.style.setProperty('--d',(5+((i*37)%50)/10)+'s');l.style.setProperty('--dl',(-((i*53)%70)/10)+'s');g.appendChild(l)}}
+  sec.insertBefore(w,sec.firstChild);})();
 
 /* ── Música (vinilo) ── */
 (function(){
